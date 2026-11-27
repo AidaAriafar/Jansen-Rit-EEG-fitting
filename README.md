@@ -80,9 +80,8 @@ topography should all be reported.
 
 Full numerical outputs are in [`jr_fit_cohort/`](jr_fit_cohort/), and the
 independent audit is in [`reports/audit_metrics.json`](reports/audit_metrics.json).
-A detailed Persian report is available as
-[`PDF`](reports/TDBRAIN_JR_validation_report_FA.pdf) and
-[`DOCX`](reports/TDBRAIN_JR_validation_report_FA.docx).
+A detailed Persian report is available as a
+[`PDF`](reports/TDBRAIN_JR_validation_report_FA.pdf).
 
 ## Repository map
 
@@ -99,7 +98,6 @@ A detailed Persian report is available as
 | `leadfield_pilot/` | The generated template lead field used for the cohort result. |
 | `preprocess_cohort/cohort_qc.csv` | Cohort inclusion/QC summary. |
 | `jr_fit_cohort/` | Subject-level fits, group summary, plot, and small model-spectrum cache. |
-| `jr_fit_pilot/`, `jr_fit_check/`, `jr_smoke/` | Pilot and validation outputs. |
 | `reports/` | Independent audit figures, metrics, and the supervisor-ready report. |
 | `PyTepFit/` | Upstream submodule pinned to the exact revision used here. |
 | `tools/validate_results.py` | Dependency-free consistency checks used by CI. |
