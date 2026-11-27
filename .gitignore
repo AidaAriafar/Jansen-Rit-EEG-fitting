@@ -1,0 +1,46 @@
+# Python and local environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Raw EEG and participant metadata must stay outside Git
+*.bdf
+*.edf
+*.set
+*.fdt
+TDBRAIN_Dataset*/
+TDBRAIN_participants*.xlsx
+
+# Large or participant-level generated intermediates
+preprocess_batch/
+preprocess_cohort/sub-*/
+preprocess_pilot/pilot_spectra.npz
+preprocess_pilot/raw_review.png
+**/checkpoint.json
+**/preprocessing.log
+
+# Rebuildable source/sensor time series
+jr_smoke/*.npz
+
+# Downloaded MNE and atlas caches
+leadfield_pilot/atlas/
+leadfield_pilot/mne_subjects/
+
+# Transfer archives and ad-hoc bundles
+*.zip
+*.tar
+*.tar.gz

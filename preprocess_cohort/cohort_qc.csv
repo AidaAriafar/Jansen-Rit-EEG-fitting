@@ -1,0 +1,184 @@
+subject_id,status,fit_seconds,held_out_seconds,total_seconds,fit_windows,held_out_windows,spectra_file,reason
+sub-87957837,pass,38.0,38.0,76.0,16,17,sub-87957837/pilot_spectra.npz,
+sub-87957881,excluded_qc,28.0,22.0,50.0,11,8,sub-87957881/pilot_spectra.npz,total usable time below 60 s
+sub-87957969,pass,60.0,20.0,80.0,28,7,sub-87957969/pilot_spectra.npz,
+sub-87958013,excluded_qc,32.0,20.0,52.0,13,7,sub-87958013/pilot_spectra.npz,total usable time below 60 s
+sub-87958057,excluded_qc,0.0,0.0,0.0,0,0,sub-87958057/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958061,excluded_qc,0.0,0.0,0.0,0,0,sub-87958061/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958105,excluded_qc,26.0,4.0,30.0,11,1,sub-87958105/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87958149,pass,58.0,42.0,100.0,26,20,sub-87958149/pilot_spectra.npz,
+sub-87958197,excluded_qc,8.0,12.0,20.0,2,5,sub-87958197/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958285,excluded_qc,0.0,0.0,0.0,0,0,sub-87958285/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958417,excluded_qc,0.0,0.0,0.0,0,0,sub-87958417/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958509,pass,52.0,34.0,86.0,23,14,sub-87958509/pilot_spectra.npz,
+sub-87958601,pass,46.0,26.0,72.0,18,10,sub-87958601/pilot_spectra.npz,
+sub-87958645,excluded_qc,42.0,18.0,60.0,19,8,sub-87958645/pilot_spectra.npz,held-out block below 20 s
+sub-87958733,excluded_qc,6.0,0.0,6.0,2,0,sub-87958733/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87958957,excluded_qc,18.0,18.0,36.0,7,7,sub-87958957/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959005,excluded_qc,0.0,0.0,0.0,0,0,sub-87959005/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959049,excluded_qc,36.0,20.0,56.0,15,7,sub-87959049/pilot_spectra.npz,total usable time below 60 s
+sub-87959093,excluded_qc,0.0,0.0,0.0,0,0,sub-87959093/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959137,pass,62.0,38.0,100.0,29,17,sub-87959137/pilot_spectra.npz,
+sub-87959141,excluded_qc,0.0,0.0,0.0,0,0,sub-87959141/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959185,pass,70.0,44.0,114.0,34,21,sub-87959185/pilot_spectra.npz,
+sub-87959229,excluded_qc,0.0,0.0,0.0,0,0,sub-87959229/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959273,excluded_qc,20.0,6.0,26.0,9,2,sub-87959273/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87959317,excluded_qc,6.0,18.0,24.0,2,6,sub-87959317/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959361,excluded_qc,0.0,4.0,4.0,0,1,sub-87959361/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959409,pass,30.0,40.0,70.0,12,19,sub-87959409/pilot_spectra.npz,
+sub-87959545,pass,56.0,38.0,94.0,25,17,sub-87959545/pilot_spectra.npz,
+sub-87959589,excluded_qc,22.0,28.0,50.0,7,13,sub-87959589/pilot_spectra.npz,total usable time below 60 s
+sub-87959633,excluded_qc,20.0,6.0,26.0,8,2,sub-87959633/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87959677,missing,,,,,,,No matching restEC BDF
+sub-87959721,pass,70.0,44.0,114.0,34,21,sub-87959721/pilot_spectra.npz,
+sub-87959765,pass,42.0,34.0,76.0,16,15,sub-87959765/pilot_spectra.npz,
+sub-87959813,excluded_qc,50.0,16.0,66.0,22,6,sub-87959813/pilot_spectra.npz,held-out block below 20 s
+sub-87959857,excluded_qc,0.0,0.0,0.0,0,0,sub-87959857/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87959861,pass,36.0,44.0,80.0,14,21,sub-87959861/pilot_spectra.npz,
+sub-87959905,excluded_qc,30.0,8.0,38.0,11,2,sub-87959905/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87959949,pass,64.0,36.0,100.0,30,17,sub-87959949/pilot_spectra.npz,
+sub-87959993,pass,32.0,28.0,60.0,12,12,sub-87959993/pilot_spectra.npz,
+sub-87960081,pass,40.0,34.0,74.0,16,15,sub-87960081/pilot_spectra.npz,
+sub-87960125,excluded_qc,50.0,8.0,58.0,22,2,sub-87960125/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87960169,excluded_qc,0.0,0.0,0.0,0,0,sub-87960169/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960221,pass,60.0,34.0,94.0,29,14,sub-87960221/pilot_spectra.npz,
+sub-87960265,pass,58.0,34.0,92.0,26,15,sub-87960265/pilot_spectra.npz,
+sub-87960309,pass,64.0,44.0,108.0,31,21,sub-87960309/pilot_spectra.npz,
+sub-87960353,excluded_qc,4.0,0.0,4.0,1,0,sub-87960353/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960397,pass,42.0,40.0,82.0,20,18,sub-87960397/pilot_spectra.npz,
+sub-87960401,pass,50.0,40.0,90.0,24,18,sub-87960401/pilot_spectra.npz,
+sub-87960485,pass,40.0,30.0,70.0,17,13,sub-87960485/pilot_spectra.npz,
+sub-87960529,excluded_qc,10.0,0.0,10.0,3,0,sub-87960529/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960573,pass,64.0,42.0,106.0,30,20,sub-87960573/pilot_spectra.npz,
+sub-87960581,pass,58.0,28.0,86.0,27,11,sub-87960581/pilot_spectra.npz,
+sub-87960625,excluded_qc,24.0,28.0,52.0,10,12,sub-87960625/pilot_spectra.npz,total usable time below 60 s
+sub-87960669,excluded_qc,18.0,18.0,36.0,7,6,sub-87960669/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960713,excluded_qc,0.0,0.0,0.0,0,0,sub-87960713/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960757,pass,64.0,30.0,94.0,30,13,sub-87960757/pilot_spectra.npz,
+sub-87960801,pass,58.0,42.0,100.0,26,20,sub-87960801/pilot_spectra.npz,
+sub-87960845,excluded_qc,0.0,0.0,0.0,0,0,sub-87960845/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960889,pass,46.0,34.0,80.0,21,14,sub-87960889/pilot_spectra.npz,
+sub-87960933,pass,42.0,36.0,78.0,18,16,sub-87960933/pilot_spectra.npz,
+sub-87960977,excluded_qc,0.0,0.0,0.0,0,0,sub-87960977/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87960985,excluded_qc,0.0,6.0,6.0,0,2,sub-87960985/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961029,excluded_qc,0.0,0.0,0.0,0,0,sub-87961029/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961073,pass,64.0,40.0,104.0,30,18,sub-87961073/pilot_spectra.npz,
+sub-87961117,excluded_qc,8.0,18.0,26.0,3,7,sub-87961117/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961161,excluded_qc,4.0,0.0,4.0,1,0,sub-87961161/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961205,excluded_qc,26.0,26.0,52.0,10,10,sub-87961205/pilot_spectra.npz,total usable time below 60 s
+sub-87961249,excluded_qc,18.0,18.0,36.0,7,6,sub-87961249/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961293,pass,48.0,40.0,88.0,20,18,sub-87961293/pilot_spectra.npz,
+sub-87961337,pass,64.0,40.0,104.0,30,18,sub-87961337/pilot_spectra.npz,
+sub-87961341,excluded_qc,0.0,0.0,0.0,0,0,sub-87961341/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961389,excluded_qc,0.0,0.0,0.0,0,0,sub-87961389/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961433,excluded_qc,0.0,0.0,0.0,0,0,sub-87961433/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961477,pass,48.0,30.0,78.0,20,12,sub-87961477/pilot_spectra.npz,
+sub-87961521,excluded_qc,26.0,0.0,26.0,11,0,sub-87961521/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87961653,excluded_qc,0.0,0.0,0.0,0,0,sub-87961653/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961697,excluded_qc,0.0,0.0,0.0,0,0,sub-87961697/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961701,excluded_qc,0.0,0.0,0.0,0,0,sub-87961701/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961797,pass,56.0,34.0,90.0,26,15,sub-87961797/pilot_spectra.npz,
+sub-87961841,excluded_qc,14.0,0.0,14.0,4,0,sub-87961841/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87961885,excluded_qc,28.0,20.0,48.0,10,8,sub-87961885/pilot_spectra.npz,total usable time below 60 s
+sub-87961929,excluded_qc,18.0,24.0,42.0,6,10,sub-87961929/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s
+sub-87961973,pass,60.0,42.0,102.0,28,20,sub-87961973/pilot_spectra.npz,
+sub-87962017,excluded_qc,0.0,0.0,0.0,0,0,sub-87962017/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87962021,missing,,,,,,,No matching restEC BDF
+sub-87962065,excluded_qc,0.0,0.0,0.0,0,0,sub-87962065/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87962245,pass,56.0,32.0,88.0,25,14,sub-87962245/pilot_spectra.npz,
+sub-87962289,pass,70.0,36.0,106.0,34,16,sub-87962289/pilot_spectra.npz,
+sub-87962333,excluded_qc,0.0,0.0,0.0,0,0,sub-87962333/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87962377,pass,54.0,40.0,94.0,24,18,sub-87962377/pilot_spectra.npz,
+sub-87962381,pass,48.0,44.0,92.0,21,21,sub-87962381/pilot_spectra.npz,
+sub-87962425,excluded_qc,34.0,16.0,50.0,13,5,sub-87962425/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87962469,pass,64.0,40.0,104.0,30,18,sub-87962469/pilot_spectra.npz,
+sub-87962513,pass,56.0,30.0,86.0,26,13,sub-87962513/pilot_spectra.npz,
+sub-87962557,missing,,,,,,,No matching restEC BDF
+sub-87962605,pass,70.0,34.0,104.0,34,15,sub-87962605/pilot_spectra.npz,
+sub-87962649,pass,44.0,44.0,88.0,18,21,sub-87962649/pilot_spectra.npz,
+sub-87962693,pass,70.0,44.0,114.0,34,21,sub-87962693/pilot_spectra.npz,
+sub-87962873,pass,58.0,38.0,96.0,26,18,sub-87962873/pilot_spectra.npz,
+sub-87962917,excluded_qc,24.0,30.0,54.0,11,14,sub-87962917/pilot_spectra.npz,total usable time below 60 s
+sub-87962961,excluded_qc,0.0,0.0,0.0,0,0,sub-87962961/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87963053,pass,70.0,40.0,110.0,34,18,sub-87963053/pilot_spectra.npz,
+sub-87963145,pass,36.0,30.0,66.0,15,13,sub-87963145/pilot_spectra.npz,
+sub-87963233,excluded_qc,30.0,22.0,52.0,12,7,sub-87963233/pilot_spectra.npz,total usable time below 60 s
+sub-87963277,pass,70.0,44.0,114.0,34,21,sub-87963277/pilot_spectra.npz,
+sub-87963461,excluded_qc,40.0,8.0,48.0,18,2,sub-87963461/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87963505,pass,70.0,30.0,100.0,34,13,sub-87963505/pilot_spectra.npz,
+sub-87963821,pass,56.0,40.0,96.0,26,18,sub-87963821/pilot_spectra.npz,
+sub-87963909,pass,70.0,40.0,110.0,34,18,sub-87963909/pilot_spectra.npz,
+sub-87963953,pass,56.0,38.0,94.0,25,17,sub-87963953/pilot_spectra.npz,
+sub-87963997,excluded_qc,0.0,0.0,0.0,0,0,sub-87963997/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964041,excluded_qc,4.0,6.0,10.0,1,2,sub-87964041/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964085,excluded_qc,0.0,0.0,0.0,0,0,sub-87964085/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964129,pass,62.0,44.0,106.0,29,21,sub-87964129/pilot_spectra.npz,
+sub-87964173,pass,70.0,40.0,110.0,34,19,sub-87964173/pilot_spectra.npz,
+sub-87964181,excluded_qc,36.0,20.0,56.0,13,8,sub-87964181/pilot_spectra.npz,total usable time below 60 s
+sub-87964225,pass,46.0,34.0,80.0,19,15,sub-87964225/pilot_spectra.npz,
+sub-87964269,excluded_qc,0.0,0.0,0.0,0,0,sub-87964269/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964357,excluded_qc,0.0,4.0,4.0,0,1,sub-87964357/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964401,pass,42.0,36.0,78.0,19,16,sub-87964401/pilot_spectra.npz,
+sub-87964445,pass,58.0,44.0,102.0,27,21,sub-87964445/pilot_spectra.npz,
+sub-87964489,pass,46.0,44.0,90.0,20,21,sub-87964489/pilot_spectra.npz,
+sub-87964533,excluded_qc,0.0,0.0,0.0,0,0,sub-87964533/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964577,excluded_qc,0.0,0.0,0.0,0,0,sub-87964577/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964585,excluded_qc,0.0,0.0,0.0,0,0,sub-87964585/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87964761,pass,56.0,44.0,100.0,25,21,sub-87964761/pilot_spectra.npz,
+sub-87965209,pass,60.0,44.0,104.0,28,21,sub-87965209/pilot_spectra.npz,
+sub-87965297,pass,60.0,30.0,90.0,27,13,sub-87965297/pilot_spectra.npz,
+sub-87965345,missing,,,,,,,No matching restEC BDF
+sub-87965705,pass,40.0,24.0,64.0,18,11,sub-87965705/pilot_spectra.npz,
+sub-87965749,pass,56.0,30.0,86.0,25,13,sub-87965749/pilot_spectra.npz,
+sub-87966069,pass,58.0,38.0,96.0,26,17,sub-87966069/pilot_spectra.npz,
+sub-87966113,excluded_qc,0.0,0.0,0.0,0,0,sub-87966113/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87970521,pass,64.0,44.0,108.0,30,21,sub-87970521/pilot_spectra.npz,
+sub-87971285,pass,50.0,40.0,90.0,23,18,sub-87971285/pilot_spectra.npz,
+sub-87971381,excluded_qc,30.0,6.0,36.0,12,2,sub-87971381/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87974617,pass,64.0,40.0,104.0,30,18,sub-87974617/pilot_spectra.npz,
+sub-87974621,pass,70.0,34.0,104.0,34,15,sub-87974621/pilot_spectra.npz,
+sub-87974665,pass,42.0,32.0,74.0,18,14,sub-87974665/pilot_spectra.npz,
+sub-87974709,pass,54.0,38.0,92.0,24,17,sub-87974709/pilot_spectra.npz,
+sub-87974841,pass,40.0,44.0,84.0,18,21,sub-87974841/pilot_spectra.npz,
+sub-87974973,pass,46.0,28.0,74.0,21,11,sub-87974973/pilot_spectra.npz,
+sub-87976193,pass,54.0,44.0,98.0,23,21,sub-87976193/pilot_spectra.npz,
+sub-87976369,pass,54.0,34.0,88.0,25,15,sub-87976369/pilot_spectra.npz,
+sub-87976413,excluded_qc,4.0,44.0,48.0,1,21,sub-87976413/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s
+sub-87976457,excluded_qc,0.0,0.0,0.0,0,0,sub-87976457/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87976461,pass,58.0,34.0,92.0,26,16,sub-87976461/pilot_spectra.npz,
+sub-87976505,pass,70.0,44.0,114.0,34,21,sub-87976505/pilot_spectra.npz,
+sub-87976641,excluded_qc,22.0,0.0,22.0,8,0,sub-87976641/pilot_spectra.npz,total usable time below 60 s; held-out block below 20 s
+sub-87976773,pass,56.0,30.0,86.0,25,13,sub-87976773/pilot_spectra.npz,
+sub-87976817,pass,44.0,32.0,76.0,19,13,sub-87976817/pilot_spectra.npz,
+sub-87976953,pass,38.0,22.0,60.0,15,10,sub-87976953/pilot_spectra.npz,
+sub-87977045,pass,46.0,42.0,88.0,20,20,sub-87977045/pilot_spectra.npz,
+sub-87980197,pass,34.0,42.0,76.0,13,20,sub-87980197/pilot_spectra.npz,
+sub-87980241,pass,64.0,36.0,100.0,30,17,sub-87980241/pilot_spectra.npz,
+sub-87980329,excluded_qc,16.0,32.0,48.0,6,13,sub-87980329/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s
+sub-87980373,pass,64.0,44.0,108.0,30,21,sub-87980373/pilot_spectra.npz,
+sub-87980417,pass,70.0,44.0,114.0,34,21,sub-87980417/pilot_spectra.npz,
+sub-87980689,pass,44.0,38.0,82.0,18,17,sub-87980689/pilot_spectra.npz,
+sub-87980869,pass,40.0,24.0,64.0,16,9,sub-87980869/pilot_spectra.npz,
+sub-87980913,excluded_qc,4.0,4.0,8.0,1,1,sub-87980913/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-87982225,pass,70.0,40.0,110.0,34,18,sub-87982225/pilot_spectra.npz,
+sub-87982849,pass,70.0,44.0,114.0,34,21,sub-87982849/pilot_spectra.npz,
+sub-88008997,pass,70.0,42.0,112.0,34,20,sub-88008997/pilot_spectra.npz,
+sub-88041893,pass,64.0,44.0,108.0,30,21,sub-88041893/pilot_spectra.npz,
+sub-88041941,pass,70.0,44.0,114.0,34,21,sub-88041941/pilot_spectra.npz,
+sub-88048729,pass,60.0,36.0,96.0,27,16,sub-88048729/pilot_spectra.npz,
+sub-88049585,pass,48.0,44.0,92.0,21,21,sub-88049585/pilot_spectra.npz,
+sub-88051073,pass,56.0,30.0,86.0,25,13,sub-88051073/pilot_spectra.npz,
+sub-88053453,pass,64.0,38.0,102.0,31,17,sub-88053453/pilot_spectra.npz,
+sub-88053545,pass,56.0,44.0,100.0,26,21,sub-88053545/pilot_spectra.npz,
+sub-88055121,pass,70.0,44.0,114.0,34,21,sub-88055121/pilot_spectra.npz,
+sub-88055301,pass,70.0,44.0,114.0,34,21,sub-88055301/pilot_spectra.npz,
+sub-88057461,excluded_qc,0.0,0.0,0.0,0,0,sub-88057461/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-88057869,pass,70.0,44.0,114.0,34,21,sub-88057869/pilot_spectra.npz,
+sub-88058001,excluded_qc,0.0,0.0,0.0,0,0,sub-88058001/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-88058633,pass,56.0,44.0,100.0,27,21,sub-88058633/pilot_spectra.npz,
+sub-88059397,pass,38.0,24.0,62.0,16,10,sub-88059397/pilot_spectra.npz,
+sub-88067357,pass,70.0,44.0,114.0,34,21,sub-88067357/pilot_spectra.npz,
+sub-88067853,pass,64.0,44.0,108.0,30,21,sub-88067853/pilot_spectra.npz,
+sub-88068841,excluded_qc,10.0,38.0,48.0,4,17,sub-88068841/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s
+sub-88073029,excluded_qc,4.0,0.0,4.0,1,0,sub-88073029/pilot_spectra.npz,total usable time below 60 s; fit block below 20 s; held-out block below 20 s
+sub-88075053,pass,70.0,26.0,96.0,34,10,sub-88075053/pilot_spectra.npz,

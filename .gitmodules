@@ -1,0 +1,3 @@
+[submodule "PyTepFit"]
+	path = PyTepFit
+	url = https://github.com/GriffithsLab/PyTepFit.git

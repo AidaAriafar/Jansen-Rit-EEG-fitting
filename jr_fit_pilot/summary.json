@@ -1,0 +1,18 @@
+{
+  "search_seed": 42,
+  "evaluation_seed": 94,
+  "search_seconds": 14,
+  "evaluation_seconds": 26,
+  "baseline_parameters": [
+    0,
+    50
+  ],
+  "selected_parameters": [
+    220,
+    40
+  ],
+  "baseline_fit_rmse_db": 8.179048703724881,
+  "selected_fit_rmse_db": 7.717302383715644,
+  "baseline_held_out_rmse_db": 8.008055589255513,
+  "selected_held_out_rmse_db": 7.391712378369334
+}
