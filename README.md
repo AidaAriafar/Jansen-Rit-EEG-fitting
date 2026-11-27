@@ -80,8 +80,6 @@ topography should all be reported.
 
 Full numerical outputs are in [`jr_fit_cohort/`](jr_fit_cohort/), and the
 independent audit is in [`reports/audit_metrics.json`](reports/audit_metrics.json).
-A detailed Persian report is available as a
-[`PDF`](reports/TDBRAIN_JR_validation_report_FA.pdf).
 
 ## Repository map
 
@@ -98,9 +96,8 @@ A detailed Persian report is available as a
 | `leadfield_pilot/` | The generated template lead field used for the cohort result. |
 | `preprocess_cohort/cohort_qc.csv` | Cohort inclusion/QC summary. |
 | `jr_fit_cohort/` | Subject-level fits, group summary, plot, and small model-spectrum cache. |
-| `reports/` | Independent audit figures, metrics, and the supervisor-ready report. |
+| `reports/` | Independent audit figures and metrics. |
 | `PyTepFit/` | Upstream submodule pinned to the exact revision used here. |
-| `tools/validate_results.py` | Dependency-free consistency checks used by CI. |
 | `tools/audit_results.py` | Recompute the extended statistics and audit figures when participant PSDs are available. |
 
 ## Data policy
@@ -277,21 +274,9 @@ The most important next steps are:
 6. validate the complete model-selection procedure on an independent cohort or
    untouched participant split.
 
-## Automated consistency check
+## Recompute the extended audit
 
-The repository includes a lightweight validator that does not need the raw EEG
-or scientific Python packages:
-
-```bash
-python tools/validate_results.py
-```
-
-It checks that the QC table contains 183 unique participants, that exactly 102
-pass IDs match the 102 fitted IDs, that all reported values are finite, and that
-the medians in `summary.json` agree with `subject_fits.csv`. GitHub Actions runs
-this check and compiles all project scripts on every push.
-
-To recompute the full audit after regenerating the per-participant PSD files:
+After regenerating the per-participant PSD files, recompute the full audit with:
 
 ```bash
 python tools/audit_results.py \
