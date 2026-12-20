@@ -1,26 +1,37 @@
-from pathlib import Path
-import os, sys, hashlib, time, json, subprocess, shutil, traceback, fcntl
+import fcntl
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
+from pathlib import Path
+
+import matplotlib
 import numpy as np
 import pandas as pd
 from scipy import signal, stats
-import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import mne
 from mne_connectivity import envelope_correlation
+
 import tdbrain_jr_fit_abg as jr
 import tdbrain_jr_fit_cohort as old
-from tdbrain_preprocess_cohort import find_recordings
 from tdbrain_pilot import CHANNELS
+from tdbrain_preprocess_cohort import find_recordings
 
 ROOT = Path(__file__).resolve().parent
 PROJECT = ROOT.parent
 dataset = Path(
     os.environ.get("TDBRAIN_DATA", Path.home() / "Downloads" / "TDBRAIN_Dataset_V3_1")
 ).expanduser()
+OBJECTIVES = {"A": "1-r", "B": "MSE", "C": "0.7*(1-r)+0.3*MSE", "PSD": "PSD RMSE"}
 SMOKE = "--smoke" in sys.argv
 OUTPUT = PROJECT / "runs" / ("smoke" if SMOKE else "cohort")
 FIGURES = OUTPUT / "figures"
@@ -127,9 +138,10 @@ def validate():
             osc = np.sin(
                 2 * np.pi * rng.uniform(9, 12, (26, 1)) * t + rng.uniform(0, 6, (26, 1))
             )
-            mod = lambda n: 1 + 0.8 * np.sin(
-                2 * np.pi * rng.uniform(0.15, 0.65, (n, 1)) * t
-            )
+
+            def mod(n):
+                return 1 + 0.8 * np.sin(2 * np.pi * rng.uniform(0.15, 0.65, (n, 1)) * t)
+
             cases.update(
                 oscillations=osc * mod(26),
                 shared_envelope=osc * mod(1),
@@ -243,8 +255,10 @@ def empirical(sub, path):
     ps = []
     meta = []
     with np.load(PREPROCESSED / sub / "pilot_spectra.npz") as prev:
-        for ph, l, h in zip(PHASES, [0, split], [split, n]):
-            edges = np.flatnonzero(np.diff(np.r_[False, ~bad[l:h], False])) + l
+        for ph, start, stop in zip(PHASES, [0, split], [split, n]):
+            edges = (
+                np.flatnonzero(np.diff(np.r_[False, ~bad[start:stop], False])) + start
+            )
             runs = [(a, b) for a, b in edges.reshape(-1, 2) if b - a >= 6]
             starts = [j for a, b in runs for j in range(a + 1, b - 4, 2)]
             assert np.array_equal(
@@ -258,8 +272,8 @@ def empirical(sub, path):
             ps.append(p)
             meta.append(
                 [
-                    h - l,
-                    int(bad[l:h].sum()),
+                    stop - start,
+                    int(bad[start:stop].sum()),
                     len(runs),
                     len(starts),
                     len(set(k for j in starts for k in range(j, j + 4))),
@@ -319,7 +333,7 @@ def batch(pool, cache, jobs, label):
                 i,
                 "/",
                 len(jobs),
-                f"{rate:.2f} s/job, stage ETA {(len(jobs)-i)*rate/120:.1f} min",
+                f"{rate:.2f} s/job, stage ETA {(len(jobs) - i) * rate / 120:.1f} min",
             )
     return result
 
@@ -383,14 +397,14 @@ def select(ids, data, grids, fit):
         f, p, _ = data[sub]
         scores = {k: score((f[0, 0], p[0]), v) for k, v in fit.items()}
         for name, grid in grids.items():
-            for objective in (["fixed"] if name == "fixed" else ["A", "B", "C", "PSD"]):
+            for objective in ["fixed"] if name == "fixed" else OBJECTIVES:
 
                 def loss(k):
                     s = scores[k]
                     return dict(
                         A=1 - s["r"],
                         B=s["mse"],
-                        COUNTS=0.7 * (1 - s["r"]) + 0.3 * s["mse"],
+                        C=0.7 * (1 - s["r"]) + 0.3 * s["mse"],
                         PSD=s["psd_db"],
                         fixed=0,
                     )[objective]
@@ -884,11 +898,13 @@ def main():
         channels=CHANNELS,
         split=0.6,
         primary="original_C vs population held-out Pearson",
-        objectives=["1-r", "MSE", "0.7*(1-r)+0.3*MSE", "PSD RMSE"],
+        objectives=list(OBJECTIVES.values()),
+        objective_names=list(OBJECTIVES),
         sobol_seed=139,
         bootstrap_seed=651,
         mismatch_seed=907,
         participants=len(ids),
+        figures=FIGS,
     )
     h = hashlib.sha256(json.dumps(cfg).encode())
     for file in [

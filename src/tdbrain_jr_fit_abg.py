@@ -1,11 +1,11 @@
 """Exploratory a,b,g PSD grid. Rates are nominal, gain is effective."""
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
-from itertools import product
 import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -326,7 +326,7 @@ def report(output, targets, selections, bank, refs):
             ylim=limits,
             xlabel=label + " RMSE (dB)",
             ylabel="JR (a, b, g) RMSE (dB)",
-            title=f"Lower error for {(y<x).sum()}/{len(x)}",
+            title=f"Lower error for {(y < x).sum()}/{len(x)}",
         )
     fig.savefig(output / "abg_comparison.png", dpi=170)
     plt.close(fig)

@@ -4,7 +4,7 @@ and reference for both streams. Do not concatenate across rejected intervals.
 """
 
 import numpy as np
-from scipy.signal import butter, sosfiltfilt, hilbert
+from scipy.signal import butter, hilbert, sosfiltfilt
 
 
 def analytic_alpha(x, fs, trim_seconds=1.0):
@@ -45,10 +45,6 @@ def envelope_matrix(z, *, legacy=False):
     return (directed + directed.T) / 2
 
 
-def alpha_fc(x, fs):
-    return envelope_matrix(analytic_alpha(x, fs))
-
-
 if __name__ == "__main__":
     rng = np.random.default_rng(42)
     edges = np.triu_indices(26, 1)
@@ -58,6 +54,6 @@ if __name__ == "__main__":
         old = envelope_matrix(z, legacy=True)[edges]
         new = envelope_matrix(z)[edges]
         print(
-            f"Trial {trial+1}: empirical formula={old.mean():.5f}, "
+            f"Trial {trial + 1}: empirical formula={old.mean():.5f}, "
             f"shared formula={new.mean():.5f}"
         )

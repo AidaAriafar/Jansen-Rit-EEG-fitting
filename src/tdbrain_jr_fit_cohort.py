@@ -5,11 +5,11 @@ search over three parameters and an independently fitted uncoupled control.
 """
 
 import argparse
-from concurrent.futures import ProcessPoolExecutor
 import csv
 import hashlib
-from itertools import product
 import json
+from concurrent.futures import ProcessPoolExecutor
+from itertools import product
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 

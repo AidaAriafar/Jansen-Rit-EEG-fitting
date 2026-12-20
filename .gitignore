@@ -33,9 +33,6 @@ preprocess_pilot/raw_review.png
 **/checkpoint.json
 **/preprocessing.log
 
-# Rebuildable source/sensor time series
-jr_smoke/*.npz
-
 # Downloaded MNE and atlas caches
 leadfield_pilot/atlas/
 leadfield_pilot/mne_subjects/

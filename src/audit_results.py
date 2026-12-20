@@ -5,15 +5,12 @@ import json
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
-
-
-PROJECT = Path(".")
-OUT = Path("reports")
 
 
 def q(values: np.ndarray) -> dict[str, float]:
@@ -37,31 +34,72 @@ def bootstrap_median_ci(values: np.ndarray, seed: int = 83232) -> list[float]:
 
 
 def main() -> None:
-    global PROJECT, OUT
     parser = argparse.ArgumentParser(
         description="Recompute the extended cohort audit and its figures."
     )
-    parser.add_argument("--project", type=Path, default=Path("."),
-                        help="Repository root containing results and generated PSDs")
-    parser.add_argument("--participants", type=Path, required=True,
-                        help="Path to TDBRAIN_participants_V3.xlsx")
+    parser.add_argument(
+        "--project",
+        type=Path,
+        default=Path("."),
+        help="Repository root containing results and generated PSDs",
+    )
+    parser.add_argument(
+        "--participants",
+        type=Path,
+        required=True,
+        help="Path to TDBRAIN_participants_V3.xlsx",
+    )
     parser.add_argument("--out", type=Path, default=Path("reports"))
+    parser.add_argument(
+        "--bank",
+        type=Path,
+        help="Earlier cohort bank directory containing held_out_*.npy",
+    )
     args = parser.parse_args()
-    PROJECT = args.project.expanduser().resolve()
-    OUT = args.out.expanduser().resolve()
+    project = args.project.expanduser().resolve()
+    output = args.out.expanduser().resolve()
     if not args.participants.is_file():
         parser.error(f"Participant workbook not found: {args.participants}")
-    OUT.mkdir(parents=True, exist_ok=True)
-    qc = pd.read_csv(PROJECT / "preprocess_cohort/cohort_qc.csv")
-    fit = pd.read_csv(PROJECT / "jr_fit_cohort/subject_fits.csv")
+    bank = args.bank
+    if bank is None:
+        banks = [
+            d
+            for d in (project / "jr_fit_cohort/bank").glob("*")
+            if any(d.glob("held_out_*.npy"))
+        ]
+        if len(banks) != 1:
+            parser.error(
+                "Expected one earlier cohort bank. Select its directory with --bank."
+            )
+        bank = banks[0]
+    if not any(bank.glob("held_out_*.npy")):
+        parser.error(f"No held-out spectra in {bank}")
+    output.mkdir(parents=True, exist_ok=True)
+    qc = pd.read_csv(project / "preprocess_cohort/cohort_qc.csv")
+    fit = pd.read_csv(project / "jr_fit_cohort/subject_fits.csv")
     participants = pd.read_excel(
         args.participants,
-        usecols=["TDBRAIN_ID", "indication", "formal_status", "sessID", "age", "gender"],
+        usecols=[
+            "TDBRAIN_ID",
+            "indication",
+            "formal_status",
+            "sessID",
+            "age",
+            "gender",
+        ],
     )
     healthy = participants[
         pd.to_numeric(participants["sessID"], errors="coerce").eq(1)
-        & participants["indication"].astype("string").str.strip().str.upper().eq("HEALTHY")
-        & participants["formal_status"].astype("string").str.strip().str.upper().eq("HEALTHY")
+        & participants["indication"]
+        .astype("string")
+        .str.strip()
+        .str.upper()
+        .eq("HEALTHY")
+        & participants["formal_status"]
+        .astype("string")
+        .str.strip()
+        .str.upper()
+        .eq("HEALTHY")
     ].copy()
     healthy["TDBRAIN_ID"] = healthy["TDBRAIN_ID"].astype(str).str.strip().str.lower()
     cohort = qc.merge(
@@ -83,11 +121,15 @@ def main() -> None:
         "pass_ids_equal_fit_ids": pass_ids == fit_ids,
         "missing_fit_ids": sorted(pass_ids - fit_ids),
         "unexpected_fit_ids": sorted(fit_ids - pass_ids),
-        "nonfinite_fit_values": int((~np.isfinite(fit.select_dtypes(include=[np.number]))).sum().sum()),
+        "nonfinite_fit_values": int(
+            (~np.isfinite(fit.select_dtypes(include=[np.number]))).sum().sum()
+        ),
     }
 
     status_counts = qc.status.value_counts().to_dict()
-    status_percent = {key: 100 * value / len(qc) for key, value in status_counts.items()}
+    status_percent = {
+        key: 100 * value / len(qc) for key, value in status_counts.items()
+    }
     pass_cohort = cohort[cohort.status.eq("pass")]
     excluded_cohort = cohort[cohort.status.eq("excluded_qc")]
     reason_counts = {}
@@ -95,8 +137,10 @@ def main() -> None:
         for item in str(reason).split("; "):
             reason_counts[item] = reason_counts.get(item, 0) + 1
 
-    errors = {name: fit[f"{name}_held_out_rmse_db"].to_numpy(float)
-              for name in ("baseline", "connected", "uncoupled")}
+    errors = {
+        name: fit[f"{name}_held_out_rmse_db"].to_numpy(float)
+        for name in ("baseline", "connected", "uncoupled")
+    }
     gains = {
         "connected_vs_baseline": errors["baseline"] - errors["connected"],
         "connected_vs_uncoupled": errors["uncoupled"] - errors["connected"],
@@ -105,8 +149,9 @@ def main() -> None:
     for name, values in gains.items():
         reference = name.removeprefix("connected_vs_")
         wilcoxon = stats.wilcoxon(values, alternative="greater", zero_method="wilcox")
-        binom = stats.binomtest(int(np.count_nonzero(values > 0)), len(values), 0.5,
-                               alternative="greater")
+        binom = stats.binomtest(
+            int(np.count_nonzero(values > 0)), len(values), 0.5, alternative="greater"
+        )
         paired[name] = {
             "gain_db": q(values),
             "median_gain_95pct_bootstrap_ci": bootstrap_median_ci(values),
@@ -120,7 +165,10 @@ def main() -> None:
             "wilcoxon_one_sided_p": float(wilcoxon.pvalue),
             "exact_sign_test_one_sided_p": float(binom.pvalue),
             "rank_biserial": float(
-                (wilcoxon.statistic - ((len(values) * (len(values) + 1) / 2) - wilcoxon.statistic))
+                (
+                    wilcoxon.statistic
+                    - ((len(values) * (len(values) + 1) / 2) - wilcoxon.statistic)
+                )
                 / (len(values) * (len(values) + 1) / 2)
             ),
         }
@@ -128,22 +176,38 @@ def main() -> None:
     parameter_counts = {}
     for model in ("connected", "uncoupled"):
         parameter_counts[model] = {
-            "drive": {str(k): int(v) for k, v in fit[f"{model}_drive"].value_counts().sort_index().items()},
-            "b": {str(k): int(v) for k, v in fit[f"{model}_b"].value_counts().sort_index().items()},
-            "mix": {str(k): int(v) for k, v in fit[f"{model}_mix"].value_counts().sort_index().items()},
+            "drive": {
+                str(k): int(v)
+                for k, v in fit[f"{model}_drive"].value_counts().sort_index().items()
+            },
+            "b": {
+                str(k): int(v)
+                for k, v in fit[f"{model}_b"].value_counts().sort_index().items()
+            },
+            "mix": {
+                str(k): int(v)
+                for k, v in fit[f"{model}_mix"].value_counts().sort_index().items()
+            },
             "combinations": {
                 ",".join(map(str, key)): int(value)
                 for key, value in fit.groupby(
                     [f"{model}_drive", f"{model}_b", f"{model}_mix"]
-                ).size().sort_values(ascending=False).items()
+                )
+                .size()
+                .sort_values(ascending=False)
+                .items()
             },
         }
 
     bias = {}
     for model in ("baseline", "connected", "uncoupled"):
         bias[model] = {
-            "posterior_alpha_bias_db": q(fit[f"{model}_held_out_alpha_bias_db"].to_numpy()),
-            "posterior_25_35_hz_bias_db": q(fit[f"{model}_held_out_25_35_hz_bias_db"].to_numpy()),
+            "posterior_alpha_bias_db": q(
+                fit[f"{model}_held_out_alpha_bias_db"].to_numpy()
+            ),
+            "posterior_25_35_hz_bias_db": q(
+                fit[f"{model}_held_out_25_35_hz_bias_db"].to_numpy()
+            ),
         }
 
     generalization = {}
@@ -151,12 +215,13 @@ def main() -> None:
         delta = fit[f"{model}_held_out_rmse_db"] - fit[f"{model}_fit_rmse_db"]
         generalization[model] = {
             "held_out_minus_fit_rmse_db": q(delta.to_numpy()),
-            "fit_held_out_spearman_rho": float(stats.spearmanr(
-                fit[f"{model}_fit_rmse_db"], fit[f"{model}_held_out_rmse_db"]
-            ).statistic),
+            "fit_held_out_spearman_rho": float(
+                stats.spearmanr(
+                    fit[f"{model}_fit_rmse_db"], fit[f"{model}_held_out_rmse_db"]
+                ).statistic
+            ),
         }
 
-    bank = next((PROJECT / "jr_fit_cohort/bank").iterdir())
     frequencies_full = np.fft.rfftfreq(4 * 500, 1 / 500)
     band = (frequencies_full >= 2) & (frequencies_full <= 35)
     frequencies = frequencies_full[band]
@@ -164,16 +229,25 @@ def main() -> None:
     alpha = (frequencies >= 8) & (frequencies <= 13)
     observed_all = []
     predicted_all = {model: [] for model in ("baseline", "connected", "uncoupled")}
-    shape_metrics = {model: {"flat_pearson_r": [], "alpha_topography_pearson_r": [],
-                             "posterior_alpha_peak_abs_error_hz": []}
-                     for model in predicted_all}
+    shape_metrics = {
+        model: {
+            "flat_pearson_r": [],
+            "alpha_topography_pearson_r": [],
+            "posterior_alpha_peak_abs_error_hz": [],
+        }
+        for model in predicted_all
+    }
     row_by_subject = fit.set_index("subject_id")
     for subject in fit.subject_id:
         row = row_by_subject.loc[subject]
-        with np.load(PROJECT / f"preprocess_cohort/{subject}/pilot_spectra.npz") as spectra:
-            observed = 10 * np.log10(np.maximum(
-                spectra["held_out_psd_uv2_per_hz"].mean(axis=0)[:, band], 1e-30
-            ))
+        with np.load(
+            project / f"preprocess_cohort/{subject}/pilot_spectra.npz"
+        ) as spectra:
+            observed = 10 * np.log10(
+                np.maximum(
+                    spectra["held_out_psd_uv2_per_hz"].mean(axis=0)[:, band], 1e-30
+                )
+            )
         observed_all.append(observed)
         observed_alpha_topography = observed[:, alpha].mean(axis=1)
         observed_posterior = observed[posterior_indices].mean(axis=0)
@@ -190,8 +264,11 @@ def main() -> None:
             )
             predicted_alpha_topography = predicted[:, alpha].mean(axis=1)
             shape_metrics[model]["alpha_topography_pearson_r"].append(
-                float(stats.pearsonr(observed_alpha_topography,
-                                     predicted_alpha_topography).statistic)
+                float(
+                    stats.pearsonr(
+                        observed_alpha_topography, predicted_alpha_topography
+                    ).statistic
+                )
             )
             predicted_posterior = predicted[posterior_indices].mean(axis=0)
             predicted_peak = frequencies[alpha][np.argmax(predicted_posterior[alpha])]
@@ -202,18 +279,18 @@ def main() -> None:
     predicted_all = {model: np.stack(values) for model, values in predicted_all.items()}
     shape_comparisons = {}
     for metric in ("flat_pearson_r", "alpha_topography_pearson_r"):
-        difference = (np.asarray(shape_metrics["connected"][metric])
-                      - np.asarray(shape_metrics["uncoupled"][metric]))
+        difference = np.asarray(shape_metrics["connected"][metric]) - np.asarray(
+            shape_metrics["uncoupled"][metric]
+        )
         shape_comparisons[f"connected_minus_uncoupled_{metric}"] = {
             "difference": q(difference),
             "connected_better": int(np.count_nonzero(difference > 0)),
             "uncoupled_better": int(np.count_nonzero(difference < 0)),
             "wilcoxon_two_sided_p": float(stats.wilcoxon(difference).pvalue),
         }
-    peak_difference = (
-        np.asarray(shape_metrics["uncoupled"]["posterior_alpha_peak_abs_error_hz"])
-        - np.asarray(shape_metrics["connected"]["posterior_alpha_peak_abs_error_hz"])
-    )
+    peak_difference = np.asarray(
+        shape_metrics["uncoupled"]["posterior_alpha_peak_abs_error_hz"]
+    ) - np.asarray(shape_metrics["connected"]["posterior_alpha_peak_abs_error_hz"])
     shape_comparisons["connected_peak_error_reduction_vs_uncoupled_hz"] = {
         "difference": q(peak_difference),
         "connected_better": int(np.count_nonzero(peak_difference > 0)),
@@ -226,7 +303,7 @@ def main() -> None:
         for model, metrics in shape_metrics.items()
     }
 
-    with np.load(PROJECT / "leadfield_pilot/tdbrain_schaefer200_leadfield.npz") as lead:
+    with np.load(project / "leadfield_pilot/tdbrain_schaefer200_leadfield.npz") as lead:
         leadfield = lead["leadfield"]
         lead_info = {
             "shape": list(leadfield.shape),
@@ -240,8 +317,12 @@ def main() -> None:
             "reference": str(lead["reference"]),
         }
 
-    count = np.loadtxt(PROJECT / "PyTepFit/data/Schaefer2018_200Parcels_7Networks_count.csv")
-    distance = np.loadtxt(PROJECT / "PyTepFit/data/Schaefer2018_200Parcels_7Networks_distance.csv")
+    count = np.loadtxt(
+        project / "PyTepFit/data/Schaefer2018_200Parcels_7Networks_count.csv"
+    )
+    distance = np.loadtxt(
+        project / "PyTepFit/data/Schaefer2018_200Parcels_7Networks_distance.csv"
+    )
     connected = count > 0
     upper = np.triu(connected, 1)
     delay_ms = (distance[connected] / 2.5).astype(int)
@@ -268,10 +349,12 @@ def main() -> None:
             "pass_age_years": q(pass_cohort.age.dropna().to_numpy()),
             "excluded_age_years": q(excluded_cohort.age.dropna().to_numpy()),
             "pass_gender_code_counts": {
-                str(k): int(v) for k, v in pass_cohort.gender.value_counts(dropna=False).items()
+                str(k): int(v)
+                for k, v in pass_cohort.gender.value_counts(dropna=False).items()
             },
             "excluded_gender_code_counts": {
-                str(k): int(v) for k, v in excluded_cohort.gender.value_counts(dropna=False).items()
+                str(k): int(v)
+                for k, v in excluded_cohort.gender.value_counts(dropna=False).items()
             },
         },
         "held_out_rmse_db": {name: q(values) for name, values in errors.items()},
@@ -284,41 +367,78 @@ def main() -> None:
         "leadfield": lead_info,
         "connectome": connectome,
     }
-    (OUT / "audit_metrics.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    (output / "audit_metrics.json").write_text(
+        json.dumps(results, indent=2), encoding="utf-8"
+    )
 
     fig, axes = plt.subplots(1, 3, figsize=(12.8, 4.1), layout="constrained")
     qc_labels = ["Passed", "Excluded", "Missing file"]
-    qc_values = [status_counts.get("pass", 0), status_counts.get("excluded_qc", 0),
-                 status_counts.get("missing", 0)]
+    qc_values = [
+        status_counts.get("pass", 0),
+        status_counts.get("excluded_qc", 0),
+        status_counts.get("missing", 0),
+    ]
     axes[0].bar(qc_labels, qc_values, color=["#2F6F8F", "#A15C38", "#7D8790"])
     axes[0].set(title="Cohort quality control", ylabel="Participants")
-    axes[0].text(0, status_counts.get("pass", 0) + 3, f"{status_percent.get('pass', 0):.1f}%", ha="center")
-    axes[0].text(1, status_counts.get("excluded_qc", 0) + 3,
-                 f"{status_percent.get('excluded_qc', 0):.1f}%", ha="center")
-    axes[0].text(2, status_counts.get("missing", 0) + 3,
-                 f"{status_percent.get('missing', 0):.1f}%", ha="center")
+    axes[0].text(
+        0,
+        status_counts.get("pass", 0) + 3,
+        f"{status_percent.get('pass', 0):.1f}%",
+        ha="center",
+    )
+    axes[0].text(
+        1,
+        status_counts.get("excluded_qc", 0) + 3,
+        f"{status_percent.get('excluded_qc', 0):.1f}%",
+        ha="center",
+    )
+    axes[0].text(
+        2,
+        status_counts.get("missing", 0) + 3,
+        f"{status_percent.get('missing', 0):.1f}%",
+        ha="center",
+    )
 
     positions = np.arange(len(fit))
     order = np.argsort(gains["connected_vs_uncoupled"])
     axes[1].axhline(0, color="0.4", lw=1)
-    axes[1].plot(positions, gains["connected_vs_uncoupled"][order], color="#2F6F8F", lw=1.5)
-    axes[1].fill_between(positions, 0, gains["connected_vs_uncoupled"][order],
-                         where=gains["connected_vs_uncoupled"][order] >= 0,
-                         color="#8AB6C7", alpha=0.65)
-    axes[1].fill_between(positions, 0, gains["connected_vs_uncoupled"][order],
-                         where=gains["connected_vs_uncoupled"][order] < 0,
-                         color="#D9A38C", alpha=0.65)
-    axes[1].set(title="Connected minus uncoupled comparison",
-                xlabel="Participants ordered by gain", ylabel="RMSE reduction (dB)")
+    axes[1].plot(
+        positions, gains["connected_vs_uncoupled"][order], color="#2F6F8F", lw=1.5
+    )
+    axes[1].fill_between(
+        positions,
+        0,
+        gains["connected_vs_uncoupled"][order],
+        where=gains["connected_vs_uncoupled"][order] >= 0,
+        color="#8AB6C7",
+        alpha=0.65,
+    )
+    axes[1].fill_between(
+        positions,
+        0,
+        gains["connected_vs_uncoupled"][order],
+        where=gains["connected_vs_uncoupled"][order] < 0,
+        color="#D9A38C",
+        alpha=0.65,
+    )
+    axes[1].set(
+        title="Connected minus uncoupled comparison",
+        xlabel="Participants ordered by gain",
+        ylabel="RMSE reduction (dB)",
+    )
 
     data = [errors[name] for name in ("baseline", "uncoupled", "connected")]
-    bp = axes[2].boxplot(data, tick_labels=["Initial", "Uncoupled", "Connected"], patch_artist=True,
-                         showfliers=False)
+    bp = axes[2].boxplot(
+        data,
+        tick_labels=["Initial", "Uncoupled", "Connected"],
+        patch_artist=True,
+        showfliers=False,
+    )
     for patch, color in zip(bp["boxes"], ["#B87B45", "#7D8790", "#2F6F8F"]):
         patch.set_facecolor(color)
         patch.set_alpha(0.75)
     axes[2].set(title="Held-out spectral error", ylabel="RMSE (dB)")
-    fig.savefig(OUT / "audit_summary.png", dpi=200)
+    fig.savefig(output / "audit_summary.png", dpi=200)
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7.6, 4.5), layout="constrained")
@@ -326,15 +446,24 @@ def main() -> None:
     ax.axvspan(8, 13, color="0.93")
     ax.plot(frequencies, empirical, color="black", lw=2.0, label="Empirical EEG")
     colors = {"baseline": "#A15C38", "connected": "#2F6F8F", "uncoupled": "#7D8790"}
-    labels = {"baseline": "Initial connected", "connected": "Fitted connected",
-              "uncoupled": "Fitted uncoupled"}
+    labels = {
+        "baseline": "Initial connected",
+        "connected": "Fitted connected",
+        "uncoupled": "Fitted uncoupled",
+    }
     for model in ("baseline", "connected", "uncoupled"):
-        spectrum = np.median(predicted_all[model][:, posterior_indices, :].mean(axis=1), axis=0)
+        spectrum = np.median(
+            predicted_all[model][:, posterior_indices, :].mean(axis=1), axis=0
+        )
         ax.plot(frequencies, spectrum, lw=1.7, color=colors[model], label=labels[model])
-    ax.set(title="Median posterior held-out spectrum", xlabel="Frequency (Hz)",
-           ylabel="Log PSD (dB)", xlim=(2, 35))
+    ax.set(
+        title="Median posterior held-out spectrum",
+        xlabel="Frequency (Hz)",
+        ylabel="Log PSD (dB)",
+        xlim=(2, 35),
+    )
     ax.legend(frameon=False)
-    fig.savefig(OUT / "median_posterior_spectrum.png", dpi=200)
+    fig.savefig(output / "median_posterior_spectrum.png", dpi=200)
     plt.close(fig)
 
     print(json.dumps(results, indent=2))
