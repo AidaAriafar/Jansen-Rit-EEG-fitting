@@ -44,3 +44,22 @@ leadfield_pilot/mne_subjects/
 *.zip
 *.tar
 *.tar.gz
+
+# Local runs and participant data
+*.fif
+*.xlsx
+*.npz
+*.npy
+*.pkl
+*.vhdr
+*.vmrk
+*.eeg
+TDBRAIN*/
+sub-*/
+preprocess_*/
+jr_*/
+runs/
+reports/
+pilot_psd.png
+/leadfield_pilot/*
+!/leadfield_pilot/tdbrain_schaefer200_leadfield.npz
